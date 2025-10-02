@@ -1,0 +1,180 @@
+{% extends 'Base.html' %}
+
+{% block title %}
+    Randomlly
+{% endblock %}
+{% load static %}
+
+{% block content %}
+
+    {% for post in posts %}
+
+    <section id="post-container-{{ post.id }}" >
+
+
+        <div style="width: 96.5%; margin: 7px; display: flex; flex-direction: row; justify-content: space-between; align-items: center;">
+            <div class="poster-profile">
+                <a style="display: flex; flex-direction: row; align-items: center; text-decoration: none; gap: 3px;" href="{% url 'users_page' user_id=post.author.id %}">
+                <img src="{% static 'media/Profile.jpg' %}" alt="">
+                <p style="color: #0c57ec; margin: 0;">{{ post.author.username }}</p>
+                </a>
+                <!-- <a style="color: #0c57ec; text-decoration: none;" href="{% url 'users_page' user_id=post.author.id %}">{{ post.author.username }}</a> -->
+            </div>
+
+            <div class="views">
+                <div id="views-left-part">
+                    <p id="views_num">{{ post.views_count }}</p>
+                </div>
+                <div id="views-right-part">
+                    <!-- <img style="height: 20px; width: 20px;" src="{% static 'media/views.png' %}" alt=""> -->
+                    <svg class="css-i6dzq1" stroke-linejoin="round" stroke-linecap="round" fill="#0c57ec" stroke-width="2" stroke="#0c57ec" height="20" width="20" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle r="7" cy="12" cx="12" fill="#000"></circle><circle r="3" cy="12" cx="12" fill="#0c57ec"></circle></svg>
+                </div>
+            </div>
+        </div>
+
+
+
+        <img src="../media/{{ post.image }}" alt="">
+        <p>{{ post.content }}</p>
+        
+
+        <div class="post-handler">
+            <form id="like-form-{{ post.id }}" method="post" action="{% url 'like_post' post.id %}">
+                {% csrf_token %}
+                <div class="like">
+                    <input hidden="" id="check_like_num_{{ post.id }}" type="checkbox" {% if post.id in user_liked_posts %}checked{% endif %} />
+                    <label for="check_like_num_{{ post.id }}" class="like-bt" id="like-btn-{{ post.id }}">
+                        <div id="like-bt-left-part">
+                            <p id="unliked" class="{% if post.id in user_liked_posts %}hidden{% endif %}">{{ post.likes_count }}</p>
+                            <p id="liked" class="{% if post.id in user_liked_posts %}hidden{% else %}visible{% endif %}">{{ post.likes_count }}</p>
+                        </div>
+                        <div id="like-bt-right-part">
+                            <svg id="likeimg" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" stroke="{% if post.id in user_liked_posts %}#000{% else %}#111{% endif %}" fill="none" viewBox="0 0 24 24" height="24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+                            </svg>
+                            <div id="fontlikebutton">Like</div>
+                        </div>
+                    </label>
+                </div>
+            </form>
+            
+            <!-- <div class="copy-link">
+                <div id="copy-left-part">
+                    <p class="copies_num" style="transform: translate(30%, 0%); transition: all 0.2s ease; font-size: 1.2rem;">23</p>
+                </div>
+                <div id="copy-right-part">
+                    
+                    <button id="copy-link-button-{{ post.id }}" onclick="copyToClipboard('{{ post.id }}')">
+                        <span>
+                            <svg
+                                width="12"
+                                height="12"
+                                fill="#0c57ec"
+                                xmlns="http://www.w3.org/2000/svg"
+                                shape-rendering="geometricPrecision"
+                                text-rendering="geometricPrecision"
+                                image-rendering="optimizeQuality"
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                viewBox="0 0 467 512.22"
+                            >
+                                <path fill-rule="nonzero" d="M131.07 372.11c.37 1 .57 2.08.57 3.2 0 1.13-.2 2.21-.57 3.21v75.91c0 10.74 4.41 20.53 11.5 27.62s16.87 11.49 27.62 11.49h239.02c10.75 0 20.53-4.4 27.62-11.49s11.49-16.88 11.49-27.62V152.42c0-10.55-4.21-20.15-11.02-27.18l-.47-.43c-7.09-7.09-16.87-11.5-27.62-11.5H170.19c-10.75 0-20.53 4.41-27.62 11.5s-11.5 16.87-11.5 27.61v219.69zm-18.67 12.54H57.23c-15.82 0-30.1-6.58-40.45-17.11C6.41 356.97 0 342.4 0 326.52V57.79c0-15.86 6.5-30.3 16.97-40.78l.04-.04C27.51 6.49 41.94 0 57.79 0h243.63c15.87 0 30.3 6.51 40.77 16.98l.03.03c10.48 10.48 16.99 24.93 16.99 40.78v36.85h50c15.9 0 30.36 6.5 40.82 16.96l.54.58c10.15 10.44 16.43 24.66 16.43 40.24v302.01c0 15.9-6.5 30.36-16.96 40.82-10.47 10.47-24.93 16.97-40.83 16.97H170.19c-15.9 0-30.35-6.5-40.82-16.97-10.47-10.46-16.97-24.92-16.97-40.82v-69.78zM340.54 94.64V57.79c0-10.74-4.41-20.53-11.5-27.63-7.09-7.08-16.86-11.48-27.62-11.48H57.79c-10.78 0-20.56 4.38-27.62 11.45l-.04.04c-7.06 7.06-11.45 16.84-11.45 27.62v268.73c0 10.86 4.34 20.79 11.38 27.97 6.95 7.07 16.54 11.49 27.17 11.49h55.17V152.42c0-15.9 6.5-30.35 16.97-40.82 10.47-10.47 24.92-16.96 40.82-16.96h170.35z">
+                                </path>
+                            </svg>
+                            Copy link
+                        </span>
+                        <span>Copied</span>
+                    </button>
+                </div>
+            </div> -->
+
+            <!-- <div class="share">
+                <div class="share-left-part">
+                    <p class="shares_num">240</p>
+                </div>
+                
+                <div class="share-right-part">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" height="25px" width="25px" class="icon">
+                        <path
+                        d="M307 34.8c-11.5 5.1-19 16.6-19 29.2v64H176C78.8 128 0 206.8 0 304C0 417.3 81.5 467.9 100.2 478.1c2.5 1.4 5.3 1.9 8.1 1.9c10.9 0 19.7-8.9 19.7-19.7c0-7.5-4.3-14.4-9.8-19.5C108.8 431.9 96 414.4 96 384c0-53 43-96 96-96h96v64c0 12.6 7.4 24.1 19 29.2s25 3 34.4-5.4l160-144c6.7-6.1 10.6-14.7 10.6-23.8s-3.8-17.7-10.6-23.8l-160-144c-9.4-8.5-22.9-10.6-34.4-5.4z"
+                        ></path>
+                    </svg>
+                    <div id="fontlikebutton">Share</div>
+                </div>
+            </div> -->
+
+            <div class="share">
+                <div class="share-left-part">
+                    <p class="shares_num">0</p>
+                </div>
+                
+                <div class="share-right-part">
+                    <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" height="7px" class="icon">
+                        <path
+                        d="M307 34.8c-11.5 5.1-19 16.6-19 29.2v64H176C78.8 128 0 206.8 0 304C0 417.3 81.5 467.9 100.2 478.1c2.5 1.4 5.3 1.9 8.1 1.9c10.9 0 19.7-8.9 19.7-19.7c0-7.5-4.3-14.4-9.8-19.5C108.8 431.9 96 414.4 96 384c0-53 43-96 96-96h96v64c0 12.6 7.4 24.1 19 29.2s25 3 34.4-5.4l160-144c6.7-6.1 10.6-14.7 10.6-23.8s-3.8-17.7-10.6-23.8l-160-144c-9.4-8.5-22.9-10.6-34.4-5.4z"
+                        ></path>
+                    </svg>
+                    <p style="color: #0c57ec; font-size: 1em; font-weight: 600; margin: 0; padding: 0; width: auto;" >share</p>
+        
+                </div>
+            </div>
+
+
+
+            <div class="comment-bt" id="check_comments_wind_{{ post.id }}">
+                <div id="comment-bt-left-part">
+                    <p id="comments_num">{{ post.comments_count }}</p>
+                </div>
+                <div id="comment-bt-right-part">
+                    <p id="fontcommentbutton">Comment</p>
+                </div>
+            </div>
+
+
+        </div>
+
+
+        <div style="background: red; height: 25px; width: 57px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; padding-left: 10px; padding-right: 5px;">
+            <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" height="7px" class="icon">
+                <path
+                d="M307 34.8c-11.5 5.1-19 16.6-19 29.2v64H176C78.8 128 0 206.8 0 304C0 417.3 81.5 467.9 100.2 478.1c2.5 1.4 5.3 1.9 8.1 1.9c10.9 0 19.7-8.9 19.7-19.7c0-7.5-4.3-14.4-9.8-19.5C108.8 431.9 96 414.4 96 384c0-53 43-96 96-96h96v64c0 12.6 7.4 24.1 19 29.2s25 3 34.4-5.4l160-144c6.7-6.1 10.6-14.7 10.6-23.8s-3.8-17.7-10.6-23.8l-160-144c-9.4-8.5-22.9-10.6-34.4-5.4z"
+                ></path>
+            </svg>
+            <p style="color: #0c57ec; font-size: 1em; font-weight: 600; margin: 0; padding: 0; width: auto;" >share</p>
+        </div>
+
+
+
+    <div class="comments-section" id="myModal_{{ post.id }}">
+
+        <button class="exit-button" id="closeModalButton_{{ post.id }}">
+            <svg height="20px" viewBox="0 0 384 512">
+            <path
+                d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"
+            ></path>
+            </svg>
+        </button>
+
+        <div class="comments">
+            {% for comment in post.comments_list %}
+            <div class="comment">
+                <div class="comment-author">{{ comment.author.username }}</div>
+                <div class="comment-text">{{ comment.content }}</div>
+            </div>
+            {% endfor %}
+        </div>
+
+
+
+        <form class="comment-form" method="POST" action="{% url 'comment_post' post.id %}">
+            {% csrf_token %}
+            <textarea name="body" rows="4" cols="50" placeholder="Comment something..." required></textarea><br>
+            <button type="submit">Comment</button>
+        </form>
+        
+    </div>
+    </section>
+    {% endfor %}
+
+{% endblock %}
+

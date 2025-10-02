@@ -1,0 +1,1 @@
+look at this section in my main in my tamplete, it is for the posts, and it will be repeated a lot, and i dont want the id "checknumber" in  the post handler of the post  to repeated as the same, and i want each post handler's like box, to have a diferent id, please have this that i am coding my site using django

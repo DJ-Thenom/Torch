@@ -1,0 +1,841 @@
+@font-face {
+    font-family: 'Poppins';
+    src: url('MEDIA/Poppins/Poppins-Regular') format('ttf')
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+
+    background: #080808;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    /* overflow: hidden; */
+
+    position: relative;
+}
+
+
+
+header {
+    background: #000000;
+    height: 50px;
+    width: 95vw;
+
+    border: none;
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    
+    box-shadow: 0 4px 8px rgba(0, 0, 139, 0.5); /* Dark blue shadow */
+
+}
+
+.Logo {
+    width: 30%;
+    max-width: 218px;
+    height: auto;
+    margin-left: 8px;
+}
+.Logo img {
+    width: 100%;
+    height: 100%;
+}
+
+.profile {
+    margin-right: 8px;
+    padding: 7px;
+
+    border: none;
+    border-radius: 10px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 200ms;
+}
+.profile:hover {
+    background: rgba(0, 0, 139, 0.166);
+}
+.profile img {
+    height: 30px;
+    width: 30px;
+    border: #0c57ec 1px solid;
+    border-radius: 50%;
+}
+.profile a {
+    color: #0c57ec;
+    text-decoration: none;
+}
+.profile a:hover {
+    text-decoration: underline;
+}
+
+.options {
+    background: none;
+
+    height: 45px;
+    width: 45px;
+
+    padding: 3px;
+    
+    margin-right: 8px;
+
+    border: none;
+    border-radius: 9px;
+
+}
+.options:hover {
+
+    background: #bbb;
+}
+
+
+
+main {
+    background: none;
+
+    width: 95vw;
+    height: 80vh;
+
+    padding: 5px;
+    padding-bottom: 50px;
+
+    border: none;
+    border-radius: 18px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+main::-webkit-scrollbar {
+    display: none;
+}
+main {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+
+main section {
+    background: rgba(0, 0, 139, 0.134);
+    
+    width: 425px;
+
+    border: #0c57ec30 2px solid;
+    border-radius: 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+}
+
+main section .poster-profile {
+    background: none;
+    height: 30px;
+    
+    margin: 0;
+    padding-right: 5px;
+
+    border: none;
+    border-radius: 13px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1px;
+    transition: all 200ms;
+}
+main section .poster-profile:hover {
+    background: #0062ff91;
+}
+main section .poster-profile img {
+    height: 1.7em;
+    width: 1.7em;
+    border: #888 1px solid;
+    border-radius: 50%;
+}
+main section .poster-profile h4 {
+    color: #eee;
+}
+
+main section img {
+    width: 420px;
+    height: auto;
+
+    margin: 2.5px;
+
+    border: none;
+    border-radius: 7px;
+}
+main section p {
+    color: #fff;
+    width: 98.25%;
+    margin: 2.5px;
+    margin-left: 7px;
+}
+
+
+.post-handler {
+    background: none;
+    max-width: 96.5%;
+
+    margin: 7px;
+    
+    border: none;
+    border-radius: 7px;
+    
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: end;
+    gap: 7px;
+}
+
+
+
+
+
+
+/* From Uiverse.io by Novaxlo */ 
+.like {
+    position: relative;
+    display: inline-block;
+}
+.like-bt {
+    cursor: pointer;
+    /* width: 6em; */
+    height: 1.7em;
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border: none;
+    box-shadow: 0px 5px 0px rgba(45, 45, 45, 0.2);
+    overflow: hidden;
+    border-radius: 0.5em;
+    transition: all 0.2s ease;
+}
+#fontlikebutton {
+    font-family: "Trebuchet MS", sans-serif;
+    font-weight: 600;
+    font-size: 1em;
+    color: #0c57ec;
+    margin-left: 0.2em;
+}
+.like-bt:hover svg {
+    transform: scale(1.2) translateX(64%);
+}
+.like-bt:hover #fontlikebutton {
+    transform: translateX(200%);
+}
+.like-bt:active {
+    transform: scale(0.95) translateY(10%);
+    box-shadow: 0px 2px 0px 0px rgba(17, 0, 255, 0.5);
+}
+.like-bt:active svg {
+    margin-bottom: 0.5em;
+    transform: translateY(5%) translateX(70%) rotate(-30deg);
+}
+.like-bt:active #fontlikebutton {
+    transform: translateX(200%);
+}
+#likeimg {
+    transition: all 0.2s ease;
+}
+#like-bt-right-part {
+    width: 4.2em;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#like-bt-left-part {
+    background: #0c57ec;
+    color: white;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    font-family: "Trebuchet MS", sans-serif;
+    transition: all 0.2s ease;
+
+}
+#like-bt-left-part p {
+    font-family: "Trebuchet MS", sans-serif;
+    font-weight: 600;
+    height: auto;
+    width: auto;
+    color: #fff;
+    font-size: 1em;
+    margin: 0;
+    margin-left: 5px;
+    margin-right: 5px;
+    
+}
+#unliked {
+    /* transform: translate(30%, 64%);
+    transition: all 0.2s ease; */
+    font-size: 1em;
+    transform: translate(-10%, 50%);
+}
+#liked {
+    /* transform: translate(30%, -200%);
+    transition: all 0.2s ease; */
+    font-size: 1em;
+    transform: translate(0, -200%);
+}
+#check_like_num_{{ post.id }}:checked ~ .like-bt #unliked {
+    transform: translate(0, -64%);
+}
+#check_like_num_{{ post.id }}:checked ~ .like-bt #liked {
+    transform: translate(0, -50%);
+}
+#check_like_num_{{ post.id }}:checked ~ .like-bt #likeimg {
+    fill: #0c57ec;
+}
+
+
+
+
+/* From Uiverse.io by fabiodevbr */ 
+.copy-link {
+    cursor: pointer;
+    width: 20em;
+    height: 2em;
+    margin-right: ; /* Add value if needed */
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border: none;
+    box-shadow: 0px 5px 0px rgba(45, 45, 45, 0.2);
+    overflow: hidden;
+    border-radius: 0.5em;
+    transition: all 0.2s ease;
+}
+.copy-link button {
+    background-color: red;
+    width: 100px;
+    height: 30px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    overflow: hidden;
+    transition-duration: 700ms;
+}
+.copy-link button span {
+    /* display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center; */
+    position: relative;
+}
+.copy-link button span:first-child {
+    color: #0c57ec;
+    /* width: 100%; */
+
+    /* position: absolute; */
+    /* transform: translate(-50%, -50%); */
+}
+.copy-link button span:last-child {
+    /* position: absolute; */
+    color: #fff;
+    opacity: 0;
+    /* transform: translate(-50%, 100%); */
+    height: 14px;
+    line-height: 13px;
+
+    /* font-weight: 600; */
+    font-size: 1.2em;
+    /* margin-left: 0.2em; */
+}
+.copy-link button:focus {
+    background-color: #0c57ec;
+    width: 105px;
+    height: 35px;
+    transition-delay: 100ms;
+    transition-duration: 500ms;
+}
+.copy-link button:focus span:first-child {
+    color: #fff;
+    transform: translateX(-50%) translateY(-150%);
+    opacity: 0;
+    transition-duration: 500ms;
+}
+.copy-link button:focus span:last-child {
+    transform: translateX(-50%) translateY(-50%);
+    opacity: 1;
+    transition-delay: 300ms;
+    transition-duration: 500ms;
+}
+.copy-link button:focus:end {
+    background-color: #fff;
+    width: 120px;
+    height: 40px;
+    transition-duration: 900ms;
+}
+
+
+
+
+
+
+
+
+/* From Uiverse.io by SalladShooter */ 
+.share {
+    cursor: pointer;
+    background: white;
+    color: #0c57ec;
+
+    font-size: 1em;
+
+    height: 1.7em;
+    border: 0;
+    border-radius: 0.5em;
+
+    display: flex;
+    align-items: center;
+    
+    box-shadow: 0px 5px 0px rgba(45, 45, 45, 0.2);
+
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+.share-right-part {
+    background: #fff;
+    /* width: 3.4em; */
+    height: 100%;
+    padding-right: 6px;
+    padding-left: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+
+    width: 57px; 
+    display: flex; 
+    flex-direction: row; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding-left: 10px; 
+    padding-right: 5px;
+}
+.icon {
+    fill: #0c57ec;
+    scale: 2.1;
+    /* aspect-ratio: 1; */
+    /* padding: 2px; */
+}
+
+
+.share-left-part {
+    background: #0c57ec;
+    color: white;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: all 0.2s ease;
+}
+.shares_num {
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 1em;
+    font-weight: 600;
+    height: auto;
+    width: auto;
+    color: #fff;
+    margin: 0;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+
+.share:active {
+    transform: scale(0.95) translateY(10%);
+    box-shadow: 0px 2px 0px 0px rgba(17, 0, 255, 0.5);
+}
+
+
+
+
+
+
+
+
+
+
+.comment-bt {
+    cursor: pointer;
+    /* width: 18em; */
+    height: 1.7em;
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border: none;
+    box-shadow: 0px 5px 0px rgba(45, 45, 45, 0.2);
+    overflow: hidden;
+    border-radius: 0.5em;
+    transition: all 0.2s ease;
+}
+#fontcommentbutton {
+    font-family: "Trebuchet MS", sans-serif;
+    font-weight: 600;
+    font-size: 1em;
+    color: #0c57ec;
+    margin-left: 0.2em;
+}
+.comment-bt:hover svg {
+    transform: scale(1.2) translateX(64%);
+}
+.comment-bt:hover #fontlikebutton {
+    transform: translateX(200%);
+}
+#commentimg {
+    transition: all 0.2s ease;
+}
+#comment-bt-right-part {
+    width: 70%;
+    height: 100%;
+    padding-right: 3px;
+    padding-left: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#comment-bt-left-part {
+    background-color: #0c57ec;
+    color: white;
+    /* width: 30%; */
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    font-family: "Trebuchet MS", sans-serif;
+    /* font-weight: 600;
+    font-size: 2em; */
+
+    transition: all 0.2s ease;
+}
+#comments_num {
+    /* transform: translate(30%, 0%);
+    transition: all 0.2s ease;
+    font-size: 1.2rem; */
+
+    font-family: "Trebuchet MS", sans-serif;
+    font-weight: 600;
+    height: auto;
+    width: auto;
+    color: #fff;
+    font-size: 1em;
+    margin: 0;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+.comment-bt:active {
+    transform: scale(0.95) translateY(10%);
+    box-shadow: 0px 2px 0px 0px rgba(17, 0, 255, 0.5);
+}
+
+
+
+
+
+/* Custom modal styles */
+.comments-section {
+    display: none; /* Initially hidden */
+    width: 360px;
+    height: 500px;
+    margin: 0 auto;
+    background-color: #ffffffa8;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border: 2px #fff solid;
+    border-radius: 20px;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 20px 20px 30px rgba(0, 0, 0, 0.068);
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    
+}
+.comments{
+    width: 100%;
+    height: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    gap: 20px;
+
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+.comments::-webkit-scrollbar {
+display: none;
+}
+.comment {
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+    width: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+}
+.comment-author {
+    font-weight: bold;
+}
+.comment-text {
+    margin: 5px 0 0;
+}
+.comment-form {
+    width: 100%;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    gap: 5px;
+
+}
+.comment-form textarea {
+    width: 75%;
+    height: 42px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+.comment-form button {
+    width: 70px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background-color: #007BFF;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+/* .comment-form button h4 {
+    width: 80px;
+    height: 20px;
+} */
+.comment-form button:hover {
+    background-color: #0056b3;
+}
+.exit-button {
+    height: 30px;
+    width: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px #fff solid;border-radius: 30%;
+    background-color: #eee;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    cursor: pointer;
+}
+.exit-button:hover svg {
+    fill: #fff;
+}
+.exit-button:hover {
+    background: #ddd;
+}
+.exit-button svg {
+    fill: rgb(175, 175, 175);
+}
+
+
+
+
+
+
+
+
+.views {
+    cursor: pointer;
+    /* width: 10em; */
+    height: 1.7em;
+    margin-right: ; /* Add value if needed */
+    display: flex;
+    align-items: center;
+    background: none;
+    border: #0c57ec 2px solid;
+    box-shadow: 0px 5px 0px rgba(45, 45, 45, 0.2);
+    overflow: hidden;
+    border-radius: 0.5em;
+    transition: all 0.2s ease;
+}
+#fontcommentbutton {
+    font-family: "Trebuchet MS", sans-serif;
+    font-weight: 600;
+    font-size: 1em;
+    color: #0c57ec;
+    margin-left: 0.2em;
+}
+/* .views:hover svg {
+    transform: scale(1.2) translateX(64%);
+} */
+.views:hover #fontlikebutton {
+    transform: translateX(200%);
+}
+#views-right-part {
+    width: 2em;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#views-left-part {
+    height: 100%;
+
+    /* padding-right: 10%; */
+    border-right: #0c57ec 2px solid;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    /* font-family: "Trebuchet MS", sans-serif;
+    font-weight: 600;
+    font-size: 2em; */
+
+    transition: all 0.2s ease;
+}
+#views_num {
+    /* transform: translate(30%, 0%);
+    transition: all 0.2s ease;
+    font-size: 1.2rem; */
+
+    font-family: "Trebuchet MS", sans-serif;
+    font-weight: 600;
+    height: auto;
+    width: auto;
+    color: #999;
+    font-size: 1em;
+    margin: 0;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+/* .views:active {
+    transform: scale(0.95) translateY(10%);
+    box-shadow: 0px 2px 0px 0px rgba(17, 0, 255, 0.5);
+} */
+
+
+
+
+
+
+
+
+
+
+
+
+.description {
+    margin-top: 10px;
+    color: #b5ccf3;
+}
+
+
+
+
+
+ 
+
+
+
+
+
+nav {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    background: #000000;
+    height: 50px;
+    width: auto;
+
+    padding-left: 5px;
+    padding-right: 5px;
+
+    border: #0c57ec6d 2px solid;
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    
+    box-shadow: 0 4px 8px rgba(0, 0, 139, 0.632); /* Dark blue shadow */
+}
+
+nav a {
+    background: #0c57ec;
+    color: #0000008f;
+
+    font-size: 1.25rem;
+    text-decoration: none;
+    font-weight: bold;
+
+    padding: 7px;
+
+    border: none;
+    border-radius: 7px;
+
+    transition: all 100ms;
+}
+nav a:hover {
+    background: #0c57ecd5;
+    color: #0c0c0c8f;
+}
+nav a.active {
+    background-color: #0c57ec92;
+    color: #000000d5;
+    border: #3274f76d 2px solid;
+    border-radius: 7px;
+    
+    padding: 5px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+  

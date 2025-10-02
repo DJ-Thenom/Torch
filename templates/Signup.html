@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/Signup_Login.css' %}">
+</head>
+<body>
+    <!-- From Uiverse.io by ammarsaa --> 
+    <form class="form" method="post" action="{% url 'Signup' %}">
+        {% csrf_token %}
+        <p class="title">Sign Up</p>
+        <p class="message">Signup now and get full access to TORCH app.</p>
+
+        <div class="Full_Name">
+            <input class="input" type="text" name="first_name" placeholder="Firstname" required>
+            <input class="input" type="text" name="last_name" placeholder="Lastname" required>
+        </div>
+
+        <input class="input" type="text" name="username" placeholder="User Name" required>
+        {% if field_errors.username %}
+            <div class="error">{{ field_errors.username }}</div>
+        {% endif %}
+
+        <input class="input" type="email" name="email" placeholder="Email" required>
+        {% if field_errors.email %}
+            <div class="error">{{ field_errors.email }}</div>
+        {% endif %}
+
+        <input class="input" type="password" name="password1" placeholder="Password" required>
+
+        <input class="input" type="password" name="password2" placeholder="Confirm password" required>
+        {% if field_errors.password2 %}
+            <div class="error">{{ field_errors.password2 }}</div>
+        {% endif %}
+
+        <button class="submit">Sign up</button>
+        <p class="signin">Already have an account? <a href="{% url 'Login' %}">Login</a></p>
+    </form>
+
+    <!-- Global messages (e.g., success messages) -->
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</body>
+</html>

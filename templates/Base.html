@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} Social Media - Home {% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/Base.css'%}">
+</head>
+<body>
+    <header>
+        <a class="Logo" href="{% url 'Home_url' %}">
+            <img src="{% static 'media/Logo.png' %}" alt="">
+        </a>
+
+        <div class="profile" style="height: 60%; border-radius: 10px;">
+            <a style="display: flex; flex-direction: row; align-items: center; gap: 7px; text-decoration: none;" href="{% url 'user_profile' %}">
+                <p>{{ request.user }}</p>
+                <img src="{% static 'media/Profile.jpg'%}" alt="">
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main id="post-container">
+
+        <!-- {% for post in posts %}
+            <section id="post-container-{{ post.id }}" >
+                <div class="poster-profile">
+                    <img src="{% static 'media/Profile.jpg' %}" alt="">
+                    <h4>{{ post.author.username }}</h4>
+                </div>
+                <img src="../media/{{ post.image }}" alt="">
+                <p>{{ post.content }}</p>
+
+                <div class="post-handler">
+                    <form id="like-form-{{ post.id }}" method="post" action="{% url 'like_post' post.id %}">
+                        {% csrf_token %}
+                        <div class="like">
+                            <input hidden="" id="check_like_num_{{ post.id }}" type="checkbox" {% if post.id in user_liked_posts %}checked{% endif %} />
+                            <label for="check_like_num_{{ post.id }}" class="like-bt" id="like-btn-{{ post.id }}">
+                                <div id="like-bt-left-part">
+                                    <p id="unliked" class="{% if post.id in user_liked_posts %}hidden{% endif %}">{{ post.likes_count }}</p>
+                                    <p id="liked" class="{% if post.id in user_liked_posts %}hidden{% else %}visible{% endif %}">{{ post.likes_count }}</p>
+                                </div>
+                                <div id="like-bt-right-part">
+                                    <svg id="likeimg" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" stroke="{% if post.id in user_liked_posts %}#000{% else %}#111{% endif %}" fill="none" viewBox="0 0 24 24" height="24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+                                    </svg>
+                                    <div id="fontlikebutton">Like</div>
+                                </div>
+                            </label>
+                        </div>
+                    </form>
+                    
+                    <div class="copy-link">
+                        <button>
+                            <span>
+                                <svg
+                                    width="12"
+                                    height="12"
+                                    fill="#0c57ec"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    shape-rendering="geometricPrecision"
+                                    text-rendering="geometricPrecision"
+                                    image-rendering="optimizeQuality"
+                                    fill-rule="evenodd"
+                                    clip-rule="evenodd"
+                                    viewBox="0 0 467 512.22"
+                                >
+                                    <path fill-rule="nonzero" d="M131.07 372.11c.37 1 .57 2.08.57 3.2 0 1.13-.2 2.21-.57 3.21v75.91c0 10.74 4.41 20.53 11.5 27.62s16.87 11.49 27.62 11.49h239.02c10.75 0 20.53-4.4 27.62-11.49s11.49-16.88 11.49-27.62V152.42c0-10.55-4.21-20.15-11.02-27.18l-.47-.43c-7.09-7.09-16.87-11.5-27.62-11.5H170.19c-10.75 0-20.53 4.41-27.62 11.5s-11.5 16.87-11.5 27.61v219.69zm-18.67 12.54H57.23c-15.82 0-30.1-6.58-40.45-17.11C6.41 356.97 0 342.4 0 326.52V57.79c0-15.86 6.5-30.3 16.97-40.78l.04-.04C27.51 6.49 41.94 0 57.79 0h243.63c15.87 0 30.3 6.51 40.77 16.98l.03.03c10.48 10.48 16.99 24.93 16.99 40.78v36.85h50c15.9 0 30.36 6.5 40.82 16.96l.54.58c10.15 10.44 16.43 24.66 16.43 40.24v302.01c0 15.9-6.5 30.36-16.96 40.82-10.47 10.47-24.93 16.97-40.83 16.97H170.19c-15.9 0-30.35-6.5-40.82-16.97-10.47-10.46-16.97-24.92-16.97-40.82v-69.78zM340.54 94.64V57.79c0-10.74-4.41-20.53-11.5-27.63-7.09-7.08-16.86-11.48-27.62-11.48H57.79c-10.78 0-20.56 4.38-27.62 11.45l-.04.04c-7.06 7.06-11.45 16.84-11.45 27.62v268.73c0 10.86 4.34 20.79 11.38 27.97 6.95 7.07 16.54 11.49 27.17 11.49h55.17V152.42c0-15.9 6.5-30.35 16.97-40.82 10.47-10.47 24.92-16.96 40.82-16.96h170.35z">
+                                    </path>
+                                </svg>
+                                Copy link
+                            </span>
+                            <span>Copied</span>
+                        </button>
+                    </div>
+
+                    <div class="comment-bt" id="check_comments_wind_{{ post.id }}">
+                        <div id="comment-bt-left-part">
+                            <p id="comments_num">{{ post.comments_count }}</p>
+                        </div>
+                        <div id="comment-bt-right-part">
+                            <p id="fontcommentbutton">Comment</p>
+                        </div>
+                    </div>
+
+                    <div class="views">
+                        <div id="views-left-part">
+                            <p id="comments_num">{{ post.Views_count }}</p>
+                        </div>
+                        <div id="views-right-part">
+                            <img style="height: 20px; width: 20px;" src="{% static 'media/views.png' %}" alt="">
+                        </div>
+                    </div>
+                </div>
+
+
+            <div class="comments-section" id="myModal_{{ post.id }}">
+
+                <button class="exit-button" id="closeModalButton_{{ post.id }}">
+                    <svg height="20px" viewBox="0 0 384 512">
+                    <path
+                        d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"
+                    ></path>
+                    </svg>
+                </button>
+        
+                <div class="comments">
+                    {% for comment in post.comments_list %}
+                    <div class="comment">
+                        <div class="comment-author">{{ comment.author.username }}</div>
+                        <div class="comment-text">{{ comment.content }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+
+        
+                <form class="comment-form" method="POST" action="{% url 'comment_post' post.id %}">
+                    {% csrf_token %}
+                    <textarea name="body" rows="4" cols="50" placeholder="Comment something..." required></textarea><br>
+                    <button type="submit">Comment</button>
+                </form>
+                
+            </div>
+            </section>
+            <hr style="width: 100%; color: #0c57ec;">
+        {% endfor %} -->
+
+        {% block content %}
+        <!-- whis is where each page content placed -->
+        {% endblock %}
+
+    </main>
+
+
+    <nav>
+        <a href="{% url 'user_profile' %}" class="{% if request.path == '/profile/' %}active{% endif %}">Profile</a>
+        <a href="{% url 'Home_url' %}" class="{% if request.path == '/' %}active{% endif %}">Home</a>
+        <a href="{% url 'Randomlly_Posts' %}" class="{% if request.path == '/randomlly/' %}active{% endif %}">Randomlly</a>
+        <a href="" class="{% if request.path == '/followed/' %}active{% endif %}">Followed</a>
+    </nav>
+    
+
+
+
+    <script>
+        let isOpened = false;
+        const buttons = document.querySelectorAll('[id^="check_comments_wind_"]');
+        buttons.forEach(button => {
+            button.onclick = function() {
+                const postId = this.id.replace('check_comments_wind_', '');
+                const modal = document.getElementById(`myModal_${postId}`);
+                modal.style.display = "flex";
+            };
+        });
+    
+        const closeButtons = document.querySelectorAll('[id^="closeModalButton_"]');
+        closeButtons.forEach(button => {
+            button.onclick = function() {
+                const postId = this.id.replace('closeModalButton_', '');
+                const modal = document.getElementById(`myModal_${postId}`);
+                modal.style.display = "none";
+            };
+        });
+    
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('[id^="myModal_"]');
+            modals.forEach(modal => {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
+            });
+        };
+
+
+
+    function copyToClipboard(postId) {
+        // Construct the shareable link
+        const shareableLink = `${window.location.origin}{% url 'Randomlly_Posts' %}?post_id=${postId}`;
+
+        // Copy the link to the clipboard
+        navigator.clipboard.writeText(shareableLink)
+            .then(() => {
+                // Show "Copied" feedback
+                const button = document.querySelector(`#copy-link-button-${postId}`);
+                button.querySelector('span:first-child').style.display = 'none';
+                button.querySelector('span:last-child').style.display = 'inline';
+
+                // Reset the button text after a short delay
+                setTimeout(() => {
+                    button.querySelector('span:first-child').style.display = 'inline';
+                    button.querySelector('span:last-child').style.display = 'none';
+                }, 2000); // 2 seconds
+            })
+            .catch((error) => {
+                console.error('Failed to copy link:', error);
+            });
+    }
+        
+
+
+            
+    function copyToClipboard(postId) {
+        // Construct the shareable link
+        const shareableLink = `${window.location.origin}{% url 'Randomlly_Posts' %}?post_id=${postId}`;
+
+        // Copy the link to the clipboard
+        navigator.clipboard.writeText(shareableLink)
+            .then(() => {
+                // Show "Copied" feedback
+                const button = document.querySelector(`#copy-link-button-${postId}`);
+                button.querySelector('span:first-child').style.display = 'none';
+                button.querySelector('span:last-child').style.display = 'inline';
+
+                // Reset the button text after a short delay
+                setTimeout(() => {
+                    button.querySelector('span:first-child').style.display = 'inline';
+                    button.querySelector('span:last-child').style.display = 'none';
+                }, 2000); // 2 seconds
+            })
+            .catch((error) => {
+                console.error('Failed to copy link:', error);
+            });
+    }
+
+
+
+
+
+
+        document.addEventListener('DOMContentLoaded', (event) => {
+            document.querySelectorAll('.like-bt').forEach(button => {
+                button.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    const form = this.closest('form');
+                    const postId = form.id.split('-')[2];
+                    const url = form.action;
+                    const csrfToken = form.querySelector('[name=csrfmiddlewaretoken]').value;
+
+                    fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': csrfToken,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({})
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        const likesCountElem = form.querySelector('#unliked');
+                        const likedElem = form.querySelector('#liked');
+                        const likeImgElem = form.querySelector('#likeimg');
+
+                        likesCountElem.textContent = data.likes_count;
+                        likedElem.textContent = (parseInt(data.likes_count)).toString();
+
+                        if (data.liked) {
+                            likesCountElem.style.transform = 'translate(0%, -60%)';
+                            likedElem.style.transform = 'translate(0%, -50%)';
+                            likeImgElem.style.fill = '#0c57ec';
+                        } else {
+                            likesCountElem.style.transform = 'translate(0%, 50%)';
+                            likedElem.style.transform = 'translate(0%, -200%)';
+                            likeImgElem.style.fill = 'none';
+                        }
+                    });
+                });
+            });
+        });
+
+
+
+
+
+
+        
+        //     document.addEventListener("DOMContentLoaded", function() {
+        //     const postContainers = document.querySelectorAll('section[id^="post-container-"]');
+        //     let viewTimers = {};
+        //     let viewedPosts = new Set();
+
+        //     let observer = new IntersectionObserver((entries, observer) => {
+        //         entries.forEach(entry => {
+        //             let postId = entry.target.id.split('-')[2]; // Extract the post ID
+
+        //             if (entry.isIntersecting) {
+        //                 // Start a timer when the post enters the viewport
+        //                 viewTimers[postId] = setTimeout(() => {
+        //                     if (!viewedPosts.has(postId)) {
+        //                         recordView(postId);
+        //                         viewedPosts.add(postId);
+        //                     }
+        //                 }, 5000); // 5 seconds
+        //             } else {
+        //                 // Clear the timer if the post leaves the viewport before 5 seconds
+        //                 clearTimeout(viewTimers[postId]);
+        //             }
+        //         });
+        //     }, { threshold: 0.5 });
+
+        //     postContainers.forEach(postContainer => {
+        //         observer.observe(postContainer);
+        //     });
+
+        //     function recordView(postId) {
+        //         fetch(`{% url 'record_view' 0 %}`.replace('0', postId), {
+        //             method: 'POST',
+        //             headers: {
+        //                 'X-CSRFToken': '{{ csrf_token }}',
+        //                 'Content-Type': 'application/json'
+        //             },
+        //             body: JSON.stringify({ post_id: postId })
+        //         })
+        //         .then(response => response.json())
+        //         .then(data => {
+        //             console.log('View recorded:', data);
+        //         })
+        //         .catch(error => {
+        //             console.error('Error recording view:', error);
+        //         });
+        //     }
+        // });
+
+
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const postContainers = document.querySelectorAll('section[id^="post-container-"]');
+            let viewTimers = {};
+            let viewedPosts = new Set();
+
+            const userIsAuthenticated = "{{ user.is_authenticated|lower }}"; // Ensure it's a boolean
+
+            function getCSRFToken() {
+                return document.querySelector('[name=csrfmiddlewaretoken]').value;
+            }
+
+            function startViewing(postId) {
+                if (userIsAuthenticated === "true") {
+                    fetch(`/start-viewing/${postId}/`, {
+                        method: "POST",
+                        headers: {
+                            "X-CSRFToken": getCSRFToken(),
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({})
+                    })
+                        .then(response => response.json())
+                        .then(data => console.log("Start viewing:", data))
+                        .catch(error => console.error("Error starting viewing:", error));
+                }
+            }
+
+            function stopViewing(postId) {
+                if (userIsAuthenticated === "true") {
+                    fetch(`/stop-viewing/${postId}/`, {
+                        method: "POST",
+                        headers: {
+                            "X-CSRFToken": getCSRFToken(),
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({})
+                    })
+                        .then(response => response.json())
+                        .then(data => console.log("Stop viewing:", data))
+                        .catch(error => console.error("Error stopping viewing:", error));
+                }
+            }
+
+            let observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    let postId = entry.target.id.split('-')[2];
+
+                    if (entry.isIntersecting) {
+                        // Start a timer when the post enters the viewport
+                        viewTimers[postId] = setTimeout(() => {
+                            if (!viewedPosts.has(postId)) {
+                                startViewing(postId);
+                                viewedPosts.add(postId);
+                            }
+                        }, 3000);
+                    } else {
+                        // Clear the timer if the post leaves the viewport before 5 seconds
+                        if (viewTimers[postId]) {
+                            clearTimeout(viewTimers[postId]);
+                            stopViewing(postId);
+                        }
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            postContainers.forEach(postContainer => {
+                observer.observe(postContainer);
+            });
+
+            window.addEventListener("beforeunload", function () {
+                viewedPosts.forEach(postId => stopViewing(postId));
+            });
+        });
+
+
+
+    
+        let viewingActive = false;
+    
+        function startViewing() {
+            if (!viewingActive) {
+                viewingActive = true;
+                fetch(`/post/{{ post.id }}/start-viewing/`);
+            }
+        }
+    
+        function stopViewing() {
+            if (viewingActive) {
+                fetch(`/post/{{ post.id }}/stop-viewing/`);
+                viewingActive = false;
+            }
+        }
+    
+        // Start viewing only when the user scrolls down
+        document.addEventListener("scroll", function() {
+            startViewing();
+        });
+    
+        // Stop viewing when the page is closed
+        window.addEventListener("beforeunload", function() {
+            stopViewing();
+        });
+    </script>
+    
+
+
+   
+   {% block extra_js %}{% endblock %}
+</body>
+</html>

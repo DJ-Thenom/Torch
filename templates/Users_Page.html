@@ -1,0 +1,145 @@
+
+{% extends 'Base.html' %}
+
+{% block title %}
+    Home - Krypton
+{% endblock %}
+{% load static %}
+
+{% block content %}
+<div class="body">
+    <header>
+        <div class="header_top">
+            <div class="User_info">
+                <img src="{% static 'media/Profile.jpg' %}" alt="" class="Profile_img">
+
+                <section>
+                    <h1 class="User_Name">{{ user.first_name}} {{ user.last_name}}</h1>
+                    <h4 class="User_id">@{{ user.username}}</h4>
+                </section>
+            </div>
+
+            <div class="Tags">
+                <div><span>{{ Posts_Len }}</span><h3>Post</h3></div>
+                <div><span>{{ Views }}</span><h3>Views</h3></div>
+                <div><span>{{ Followers }}</span><h3>Follower</h3></div>
+                <div><span>{{ Followeds }}</span><h3>Followed</h3></div>
+            </div>
+        </div>
+
+        <div class="Discriptions">
+            <p>
+                Hello! I am Taha.
+                From Ahwaz.
+                I am the programer and the owner of TORRCH 🫡.
+                Hello! I am Taha.
+                From Ahwaz.
+                I am the programer and the owner of TORRCH 🫡.
+                Hello! I am Taha.
+                From Ahwaz.
+                I am the programer and the owner of TORRCH 🫡.
+            </p>
+        </div>
+
+        <!-- <button class="button" id="checknumber">
+            follow
+        </button> -->
+
+    </header>
+
+
+    <!-- <div class="card" id="myModal">
+        <div class="card-content">
+            <p class="card-heading">Unfollow?</p>
+            <p class="card-description">Are you sure you want to unfollow from this channel?</p>
+        </div>
+        <div class="card-button-wrapper">
+            <button class="card-button secondary" id="cancelButton">Cancel</button>
+            <button class="card-button primary" id="confirmUnfollow">Unfollow</button>
+        </div>
+        <button class="exit-button" id="closeModalButton">
+            <svg height="20px" viewBox="0 0 384 512">
+            <path
+                d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"
+            ></path>
+            </svg>
+        </button>
+    </div> -->
+
+
+    <div class="main">
+    {% for post in Posts %}
+        {% if post.image %}
+        <div class="post">
+            <div class="post-views">{{ post.Views_count }}</div>
+            <img class="post-img" src="../media/{{ post.image }}" alt="">
+            <!-- <p class="post-content">{{ post.content }}...</p> -->
+        </div>
+
+        {% else %}
+        <div class="post">
+            <div class="post-views">{{ post.Views_count }}</div>
+            <!-- <img class="post-img" src="../media/{{ post.image }}" alt=""> -->
+            <p class="post-content">{{ post.content }}...</p>
+        </div>
+        {% endif %}
+
+
+    {% endfor %}
+    </div>
+
+</div>
+
+
+<script>
+    let isfollowd = false;
+    const button = document.getElementById("checknumber");
+    const modal = document.getElementById("myModal");
+    const closeModalButton = document.getElementById("closeModalButton");
+    const cancelButton = document.getElementById("cancelButton");
+    const confirmUnfollow = document.getElementById("confirmUnfollow");
+
+    button.onclick = function() {
+        if (!isfollowd) {
+            button.innerText = "followd!";
+            isfollowd = true;
+        } else {
+            modal.style.display = "flex"; // Show the modal
+        }
+    };
+
+    closeModalButton.onclick = function() {
+        modal.style.display = "none"; // Hide the modal
+    };
+
+    cancelButton.onclick = function() {
+        modal.style.display = "none"; // Hide the modal
+    };
+
+    confirmUnfollow.onclick = function() {
+        button.innerText = "follow";
+        isfollowd = false;
+        modal.style.display = "none"; // Hide the modal
+    };
+
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    };
+</script>
+
+{% endblock %}
+
+
+
+
+{% block extra_js %}
+<script>
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.type = 'text/css';
+    link.href = "{% static 'css/Profile3.css' %}";
+    document.getElementsByTagName('head')[0].appendChild(link);
+</script>
+{% endblock %}
